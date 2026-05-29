@@ -1,0 +1,124 @@
+Problem Statement
+A group of friends went on a trip and spent money on behalf of each other. After the trip, they recorded all transactions in the form:
+
+Person A owes Person B amount X
+
+Over time, these debts create a complicated network of payments. Some people both owe and receive money from different people, creating unnecessary intermediate transactions.
+
+Your task is to simplify all debts and determine the minimum number of transactions required to settle all balances completely.
+
+The optimized settlement must satisfy:
+
+Every person's final balance becomes zero.
+The total amount paid and received remains correct.
+The number of money transfers is minimized.
+Understanding the Problem
+Instead of directly paying every recorded debt individually, your program should calculate the net balance of every person.
+
+Negative balance → Person needs to pay money.
+Positive balance → Person needs to receive money.
+Zero balance → Already settled.
+Then, intelligently match payers with receivers to minimize the total number of transactions.
+
+Example 1
+Input
+transactions = [
+    ["Tom", "Jerry", 1000],
+    ["Jerry", "Spike", 1000],
+    ["Spike", "Tom", 500]
+]
+Step 1: Compute Net Balance
+Tom
+Owes Jerry ₹1000
+Gets back ₹500 from Spike
+Net Balance:
+
+Tom = -500
+Tom must pay ₹500.
+
+Jerry
+Receives ₹1000 from Tom
+Pays ₹1000 to Spike
+Net Balance:
+
+Jerry = 0
+Jerry is already settled.
+
+Spike
+Receives ₹1000 from Jerry
+Pays ₹500 to Tom
+Net Balance:
+
+Spike = +500
+Spike should receive ₹500.
+
+Step 2: Optimize Transactions
+Original debt chain:
+
+Tom → Jerry → Spike
+Jerry cancels out completely.
+
+So instead of 3 transfers, only 1 transfer is needed:
+
+Tom pays Spike ₹500
+Output
+[
+    ["Tom", "Spike", 500]
+]
+Example 2
+Input
+transactions = [
+    ["Alice", "Bob", 4000],
+    ["Bob", "Charlie", 2000],
+    ["Charlie", "David", 1000],
+    ["David", "Alice", 500]
+]
+Step 1: Compute Net Balance
+Alice
+Pays ₹4000
+Receives ₹500
+Alice = -3500
+Bob
+Receives ₹4000
+Pays ₹2000
+Bob = +2000
+Charlie
+Receives ₹2000
+Pays ₹1000
+Charlie = +1000
+David
+Receives ₹1000
+Pays ₹500
+David = +500
+Step 2: Minimize Transfers
+Instead of following all original chains, we directly settle balances.
+
+Optimized transactions:
+
+Alice pays Bob ₹2000
+Alice pays Charlie ₹1000
+Alice pays David ₹500
+Only 3 transfers are required.
+
+Output
+[
+    ["Alice", "Bob", 2000],
+    ["Alice", "Charlie", 1000],
+    ["Alice", "David", 500]
+]
+Function Signature
+C++
+vector<vector<string>> minimizeCashFlow(
+    vector<vector<string>>& transactions
+);
+Constraints
+1 <= number of transactions <= 10^4
+1 <= amount <= 10^9
+Names are unique strings of lowercase/uppercase English letters.
+The answer is guaranteed to be solvable.
+Multiple valid minimized solutions may exist.
+Goal
+Return any valid set of optimized transactions such that:
+
+Every person's final balance becomes zero.
+The number of transactions is minimized.
